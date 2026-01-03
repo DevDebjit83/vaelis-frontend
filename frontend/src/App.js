@@ -1,52 +1,106 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Landing from "./pages/Landing";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
+import Agents from "./pages/Agents";
+import Tools from "./pages/Tools";
+import Intelligence from "./pages/Intelligence";
+import { Toaster } from "./components/ui/sonner";
+import "./App.css";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
+function App() {
+  const [token, setToken] = useState(localStorage.getItem("vaelis_token"));
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem("vaelis_token", token);
+      fetchUser();
+    } else {
+      localStorage.removeItem("vaelis_token");
+    }
+  }, [token]);
+
+  const fetchUser = async () => {
     try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      const response = await fetch(`${BACKEND_URL}/api/auth/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data);
+      } else {
+        setToken(null);
+      }
+    } catch (error) {
+      console.error("Failed to fetch user", error);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const logout = () => {
+    setToken(null);
+    setUser(null);
+  };
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
+    <div className="App min-h-screen">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Landing />} />
+          <Route
+            path="/auth"
+            element={
+              token ? <Navigate to="/dashboard" /> : <Auth setToken={setToken} />
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              token ? (
+                <Dashboard user={user} logout={logout} token={token} />
+              ) : (
+                <Navigate to="/auth" />
+              )
+            }
+          />
+          <Route
+            path="/agents"
+            element={
+              token ? (
+                <Agents user={user} logout={logout} token={token} />
+              ) : (
+                <Navigate to="/auth" />
+              )
+            }
+          />
+          <Route
+            path="/tools"
+            element={
+              token ? (
+                <Tools user={user} logout={logout} token={token} />
+              ) : (
+                <Navigate to="/auth" />
+              )
+            }
+          />
+          <Route
+            path="/intelligence"
+            element={
+              token ? (
+                <Intelligence user={user} logout={logout} token={token} />
+              ) : (
+                <Navigate to="/auth" />
+              )
+            }
+          />
         </Routes>
       </BrowserRouter>
+      <Toaster position="top-right" richColors />
     </div>
   );
 }
