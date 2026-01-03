@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-01-03T13:45:54.268440",
+  "total_tests": 17,
+  "passed_tests": 17,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "User Registration",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Current User",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Dashboard Stats",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Dashboard Stats - All Fields Present",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Create Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Agents List",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Specific Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Update Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Delete Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Tools List",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Tools List - Structure Valid",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Tools List - Image Generator Present",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Intelligence Analysis - General",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Intelligence Analysis - Structure Valid",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Intelligence Analysis - Bias Detection",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Image Generation Tool",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Image Generation - Images Generated",
+      "success": true,
+      "details": ""
+    }
+  ]
+}
